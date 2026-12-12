@@ -8,6 +8,9 @@ const theme = defineTheme({
   name: 'bando',
   tokens: {
     '--color-background-surface': ['oklch(99% 0.009 90)', 'oklch(99% 0.009 90)'],
+    '--color-plan-oak': ['oklch(86% 0.049 75)', 'oklch(86% 0.049 75)'],
+    '--color-plan-stone': ['oklch(82% 0.018 198)', 'oklch(82% 0.018 198)'],
+    '--color-plan-ink': ['oklch(35% 0.038 185)', 'oklch(35% 0.038 185)'],
   },
 });
 

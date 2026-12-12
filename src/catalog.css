@@ -120,35 +120,90 @@ h4 { margin-block-end: .5rem; font-size: 1rem; font-weight: 600; }
   font-size: .875rem;
 }
 
-.plan-canvas {
-  position: relative;
-  inline-size: min(100%, 60rem);
-  margin: 0 auto;
+.page[data-view="plan"] { padding-block: clamp(1.25rem, 3vw, 2rem); }
+.page[data-view="plan"] .intro { padding-block-end: 1rem; }
+.page[data-view="plan"] h1 { font-size: clamp(1.75rem, 4vw, 2.875rem); }
+.tour {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(1rem, 3vw, 2.5rem);
 }
-.plan-canvas img { display: block; width: 100%; height: auto; }
-
+.tour > section { min-width: 0; }
+.tour h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.04em; }
+.tour img, .tour-strip img, .model { display: block; width: 100%; height: auto; }
+.tour img, .tour-strip img { border-radius: var(--radius-2, .25rem); }
+.tour-photo, .plan-shape button, .tour-strip button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.tour-photo { cursor: zoom-in; }
+.tour-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .75rem; }
+.tour-strip strong { display: block; margin-top: .5rem; font-size: .8125rem; font-weight: 500; }
+.tour-strip button[aria-pressed=true] strong { color: var(--color-plan-ink); font-weight: 700; }
+.tour-strip button:is(:hover, [aria-pressed=true]) img,
+.tour button:focus-visible, .tour-strip button:focus-visible {
+  outline: .125rem solid var(--color-plan-ink);
+  outline-offset: .125rem;
+}
+.plan-canvas { position: relative; margin: .75rem auto; container-type: inline-size; }
+.plan-canvas.is-model {
+  border-radius: var(--radius-3, .5rem);
+  background: color-mix(in srgb, var(--color-plan-ink) 5%, var(--color-background-surface));
+}
+.model { color: var(--color-plan-ink); filter: drop-shadow(0 .6rem .6rem color-mix(in srgb, currentColor 16%, transparent)); }
+.model .wall-shadow { fill: currentColor; stroke: currentColor; stroke-width: 24; opacity: .22; filter: blur(.65rem); }
+.model .wall { fill: var(--color-background-surface); }
+.model .front { fill: color-mix(in srgb, currentColor 47%, var(--color-background-surface)); }
+.model .side { fill: color-mix(in srgb, currentColor 74%, var(--color-background-surface)); }
+.model .glass { fill: var(--color-plan-stone); opacity: .55; }
+.model .counter { fill: color-mix(in srgb, var(--color-plan-oak) 45%, var(--color-background-surface)); }
 .plan-labels { margin: 0; padding: 0; list-style: none; }
-.plan-shape {
-  position: absolute;
-  transform: translate(-50%, -50%);
+.plan-shape { position: absolute; transform: translate(-50%, -50%); min-width: 1.5rem; min-height: 1.5rem; }
+.plan-shape button { display: grid; place-content: center; width: 100%; height: 100%; }
+.plan-shape strong {
   display: grid;
   place-content: center;
-  border: .0625rem solid color-mix(in srgb, var(--color-text-blue) 72%, transparent);
-  border-radius: var(--radius-2, .25rem);
-  background: color-mix(in srgb, var(--color-text-blue) 11%, transparent);
-  color: var(--color-text-primary);
-}
-
-.plan-shape strong {
-  padding: .125rem .25rem;
+  width: max-content;
+  padding: .25rem .375rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
   border-radius: var(--radius-2, .25rem);
   background: var(--color-background-surface);
-  font-size: clamp(.75rem, 1.4vw, .9375rem);
+  box-shadow: 0 .125rem .375rem color-mix(in srgb, var(--color-plan-ink) 24%, transparent);
+  font-size: .75rem;
   line-height: 1.25;
   white-space: nowrap;
 }
-
-@media (max-width: 30em) {
-  .plan-shape:nth-last-child(2) strong { translate: 0 -.625rem; }
-  .plan-shape:last-child strong { translate: 0 .625rem; }
+.plan-shape button:is(:hover, [aria-pressed=true]) strong {
+  background: var(--color-plan-ink);
+  color: var(--color-background-surface);
+}
+.plan-canvas:not(.is-model) button {
+  border: .0625rem solid var(--color-plan-ink);
+  background: color-mix(in srgb, var(--color-plan-ink) 12%, transparent);
+}
+.is-side .plan-shape strong { font-size: 0; border-radius: 50%; }
+.is-side .plan-shape strong::before { content: attr(data-number); font-size: .75rem; }
+@container (max-width: 30rem) {
+  .plan-shape strong { font-size: 0; border-radius: 50%; }
+  .plan-shape strong::before { content: attr(data-number); font-size: .75rem; }
+}
+@container (max-width: 19rem) {
+  .plan-shape strong, .is-side .plan-shape strong { min-width: 1.375rem; min-height: 1.375rem; padding: 0; }
+}
+.tour-strip strong::before {
+  content: attr(data-number) ' ';
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 62em) {
+  .tour-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 52em) {
+  .tour { grid-template-columns: minmax(0, 1fr); }
+  .tour-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

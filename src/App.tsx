@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {lazy, Suspense, useState} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
@@ -6,7 +6,6 @@ import {Grid} from '@astryxdesign/core/Grid';
 import {Layout, LayoutHeader, LayoutContent} from '@astryxdesign/core/Layout';
 import {VStack, HStack} from '@astryxdesign/core/Stack';
 import {ToggleButton, ToggleButtonGroup} from '@astryxdesign/core/ToggleButton';
-import FloorPlan from './FloorPlan';
 import sheet from './data/sheet.json';
 import extras from './data/extras.json';
 import {materialDetails} from './materials.mjs';
@@ -16,8 +15,9 @@ type MaterialLink = {label: string; url: string; kind: string};
 type Photo = {filename: string; sourceUrl: string; caption?: string};
 type Details = {status: string; note: string; links: MaterialLink[]; photo?: Photo};
 const rooms = [...new Set(sheet.items.map(item => item.room))];
+const FloorPlan = lazy(() => import('./FloorPlan'));
 const allRooms = '전체';
-const viewTitles = {materials: '공간별 자재 보드', plan: '도면 보기'};
+const viewTitles = {materials: '공간별 자재 보드', plan: '도면과 공간 사진'};
 const detailFor = (item: Material): Details | undefined => materialDetails(item, extras);
 
 function safeUrl(value?: string | null) {
@@ -122,7 +122,12 @@ function MaterialDialog({item, onClose}: {item: Material; onClose: () => void}) 
 }
 
 export default function App() {
-  const [view, setView] = useState<keyof typeof viewTitles>('materials');
+  const [view, setView] = useState<keyof typeof viewTitles>(location.hash === '#plan' ? 'plan' : 'materials');
+  const [space, setSpace] = useState('거실');
+  function showView(next: keyof typeof viewTitles) {
+    setView(next);
+    history.replaceState(null, '', location.pathname + location.search + (next === 'plan' ? '#plan' : ''));
+  }
   const [room, setRoom] = useState(allRooms);
   const [selected, setSelected] = useState<Material | null>(null);
   const scoped = room === allRooms ? sheet.items : sheet.items.filter(item => item.room === room);
@@ -135,23 +140,30 @@ export default function App() {
           <section className="masthead shell">
             <p className="wordmark">반도8차</p>
             <ToggleButtonGroup label="화면 선택" value={view} onChange={value => {
-              if (value === 'materials' || value === 'plan') setView(value);
+              if (value === 'materials' || value === 'plan') showView(value);
             }}>
               <ToggleButton label="자재 보기" value="materials" />
-              <ToggleButton label="도면 보기" value="plan" />
+              <ToggleButton label="도면·사진" value="plan" />
             </ToggleButtonGroup>
           </section>
         </LayoutHeader>
       }
       content={
-        <LayoutContent padding={0}>
-          <section className="shell page">
+        <LayoutContent key={view} padding={0}>
+          <section className="shell page" data-view={view}>
             <VStack gap={6}>
               <header className="intro">
                 <p className="material-status">반도8차 인테리어</p>
                 <h1>{viewTitles[view]}</h1>
               </header>
-              {view === 'plan' ? <FloorPlan /> : <>
+              {view === 'plan' ? (
+                <Suspense fallback={<p role="status">도면 불러오는 중…</p>}>
+                  <FloorPlan space={space} onSpace={setSpace} onMaterials={name => {
+                    setRoom(name);
+                    showView('materials');
+                  }} />
+                </Suspense>
+              ) : <>
               <VStack gap={4}>
                 <ToggleButtonGroup label="공간 필터" value={room} onChange={value => { if (value) setRoom(value); }}>
                   <HStack gap={1} wrap="wrap" vAlign="center">
