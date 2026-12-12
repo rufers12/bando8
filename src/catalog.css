@@ -109,7 +109,6 @@ h4 { margin-block-end: .5rem; font-size: 1rem; font-weight: 600; }
 .material-spec, .detail-note { font-size: .875rem; line-height: 1.55; }
 .detail-note { margin-block-start: .5rem; }
 .material-meta { font-size: .875rem; }
-.empty { padding-block: 1rem; }
 .site-footer {
   display: flex;
   align-items: center;

@@ -5,7 +5,6 @@ import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Layout, LayoutHeader, LayoutContent} from '@astryxdesign/core/Layout';
 import {VStack, HStack} from '@astryxdesign/core/Stack';
-import {TextInput} from '@astryxdesign/core/TextInput';
 import {ToggleButton, ToggleButtonGroup} from '@astryxdesign/core/ToggleButton';
 import FloorPlan from './FloorPlan';
 import sheet from './data/sheet.json';
@@ -46,7 +45,7 @@ function ExternalLink({label, url}: {label: string; url: string}) {
 function ProductPhoto({item, photo, eager = false}: {item: Material; photo?: Photo; eager?: boolean}) {
   const [failed, setFailed] = useState(false);
   return (
-    <figure className={'material-photo' + (item.id === 'rooms-floor' ? ' is-texture' : '')}>
+    <figure className={'material-photo' + (item.id === 'rooms-wallpaper' || item.id === 'rooms-floor' ? ' is-texture' : '')}>
       {photo && !failed ? (
         <img src={import.meta.env.BASE_URL + 'materials/' + photo.filename} alt={photo.caption || item.name} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
       ) : (
@@ -125,11 +124,8 @@ function MaterialDialog({item, onClose}: {item: Material; onClose: () => void}) 
 export default function App() {
   const [view, setView] = useState<keyof typeof viewTitles>('materials');
   const [room, setRoom] = useState(allRooms);
-  const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Material | null>(null);
   const scoped = room === allRooms ? sheet.items : sheet.items.filter(item => item.room === room);
-  const query = search.trim().toLocaleLowerCase('ko-KR');
-  const filtered = scoped.filter(item => (item.name + ' ' + item.spec).toLocaleLowerCase('ko-KR').includes(query));
   const activeRooms = rooms.filter(name => room === allRooms || name === room);
 
   return (
@@ -162,13 +158,11 @@ export default function App() {
                     {[allRooms, ...rooms].map(name => <ToggleButton key={name} label={name} value={name} />)}
                   </HStack>
                 </ToggleButtonGroup>
-                <TextInput label="자재 검색" type="search" hasClear value={search} onChange={setSearch} placeholder="품목, 브랜드 또는 모델번호" />
               </VStack>
                 <VStack gap={6}>
-                  <p className="material-meta" role="status">자재 {filtered.length}개</p>
-                  {!filtered.length && <p className="empty">검색 결과가 없습니다. 검색어나 공간을 바꿔보세요.</p>}
+                  <p className="material-meta" role="status">자재 {scoped.length}개</p>
                   {activeRooms.map(name => {
-                    const group = filtered.filter(item => item.room === name);
+                    const group = scoped.filter(item => item.room === name);
                     if (!group.length) return null;
                     return (
                       <section key={name} aria-label={name}>

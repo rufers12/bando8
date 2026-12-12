@@ -245,6 +245,17 @@
       "note": "화이트 미니멀 프레임 복합환풍기"
     },
     {
+      "id": "rooms-wallpaper",
+      "row": 26,
+      "room": "거실 및 각 방",
+      "name": "도배 벽지",
+      "spec": "개나리벽지 프리모 99126-1 (크래프트회벽-화이트) (대안: LX하우시스 베스트 82601-01 디아회벽-퓨어화이트)",
+      "quantity": "1식",
+      "procurement": "업체 시공 지정",
+      "url": "https://search.shopping.naver.com/search/all?query=개나리벽지+99126-1",
+      "note": "입체 회벽/미장 화이트 텍스처"
+    },
+    {
       "id": "rooms-floor",
       "row": 27,
       "room": "거실 및 각 방",

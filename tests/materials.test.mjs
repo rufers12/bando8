@@ -5,10 +5,11 @@ import extras from '../src/data/extras.json' with {type: 'json'};
 import {materialDetails} from '../src/materials.mjs';
 
 test('견적과 미팅 후 결정할 품목을 제외하고 현재 자재만 표시한다', () => {
-  assert.equal(snapshot.items.length, 24);
-  assert.equal(new Set(snapshot.items.map(item => item.id)).size, 24);
-  assert.equal(snapshot.items.filter(item => item.url).length, 23);
-  assert.ok(!snapshot.items.some(item => ['rooms-film', 'rooms-wallpaper', 'kitchen-cabinets'].includes(item.id)));
+  assert.equal(snapshot.items.length, 25);
+  assert.equal(new Set(snapshot.items.map(item => item.id)).size, 25);
+  assert.equal(snapshot.items.filter(item => item.url).length, 24);
+  assert.ok(!snapshot.items.some(item => ['rooms-film', 'kitchen-cabinets'].includes(item.id)));
+  assert.match(snapshot.items.find(item => item.id === 'rooms-wallpaper').spec, /99126-1/);
   for (const item of snapshot.items) {
     assert.ok(!('price' in item));
     assert.ok(!('priceText' in item));
