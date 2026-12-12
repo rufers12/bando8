@@ -54,21 +54,19 @@ export default function FloorPlan({space, onSpace, onMaterials}: Props) {
               ))}
             </ul>
           </figure>
-          <p className="material-meta">{model ? '공간을 누르면 사진이 바뀝니다. 벽 높이와 배치는 참고용입니다.' : '공간을 누르면 사진이 바뀝니다.'}</p>
         </section>
         <section aria-label="선택한 공간 사진">
           <VStack gap={3}>
             <HStack hAlign="between" vAlign="center">
-              <h2 aria-live="polite">{space}</h2>
+              <HStack gap={2} vAlign="center">
+                <h1 aria-live="polite">{space}</h1>
+                {group && <Button label="자재 보기" size="sm" variant="secondary" onClick={() => onMaterials(group)} />}
+              </HStack>
               <Button label="크게 보기" size="sm" variant="ghost" onClick={() => setZoom('photo')} />
             </HStack>
             <button className="tour-photo" type="button" onClick={() => setZoom('photo')} aria-label={space + ' 사진 확대'}>
               <img src={photo.src} alt={photo.alt} width="1672" height="941" />
             </button>
-            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
-              <p className="material-meta">영상 기반 재구성 이미지</p>
-              {group && <Button label={group + ' 자재 보기'} size="sm" variant="secondary" onClick={() => onMaterials(group)} />}
-            </HStack>
           </VStack>
         </section>
       </section>

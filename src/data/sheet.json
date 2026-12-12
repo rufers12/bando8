@@ -40,11 +40,11 @@
       "row": 6,
       "room": "거실 욕실",
       "name": "비데",
-      "spec": "이누스 살균 방수 비데 ISA-8500 (IPX8 직수형)",
+      "spec": "노비타 클린비데 BD-C310A0 · 본체 측면 조작부",
       "quantity": "1개",
       "procurement": "사급 (직접 구매)",
-      "url": "https://search.shopping.naver.com/search/all?query=이누스+ISA-8500",
-      "note": "상단 갤러리 4번 (슬림 방수 비데)"
+      "url": "https://search.shopping.naver.com/search/all?query=노비타+BD-C310A0",
+      "note": "IPX5 방수 · 직수 온수 · 미스트 세정"
     },
     {
       "id": "hall-tub",
@@ -150,11 +150,11 @@
       "row": 16,
       "room": "안방 욕실",
       "name": "비데",
-      "spec": "이누스 살균 방수 비데 ISA-8500 (IPX8 직수형)",
+      "spec": "노비타 클린비데 BD-C310A0 · 본체 측면 조작부",
       "quantity": "1개",
       "procurement": "사급 (직접 구매)",
-      "url": "https://search.shopping.naver.com/search/all?query=이누스+ISA-8500",
-      "note": "상단 갤러리 4번 (슬림 방수 비데)"
+      "url": "https://search.shopping.naver.com/search/all?query=노비타+BD-C310A0",
+      "note": "IPX5 방수 · 직수 온수 · 미스트 세정"
     },
     {
       "id": "main-partition",
@@ -271,11 +271,11 @@
       "row": 28,
       "room": "거실 및 각 방",
       "name": "거실 조명·실링팬",
-      "spec": "루씨에어 레이더3 올화이트 52인치 + 우물천장 T5 간접등 + 3인치 COB 매립등",
+      "spec": "2단 우물천장 · T5 간접등 + 3인치 COB 매립등 · 레이더3 52인치",
       "quantity": "1세트",
       "procurement": "사급/업체협의",
       "url": "https://search.shopping.naver.com/search/all?query=루씨에어+레이더3+화이트",
-      "note": "밀착형 3엽 올화이트 실링팬 + 간접조명"
+      "note": "중앙은 루씨에어 레이더3 올화이트 52인치. 안쪽 단에는 T5 간접등을 숨기고 바깥 단에는 아트월 쪽으로 매립등을 배치합니다."
     }
   ]
 }

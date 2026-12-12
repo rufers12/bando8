@@ -74,20 +74,26 @@
     }
   },
   "hall-bidet": {
-    "sourceSpec": "이누스 살균 방수 비데 ISA-8500 (IPX8 직수형)",
-    "status": "ISA-8500 판매 페이지 확인",
-    "note": "롯데하이마트 판매 페이지에서 IPX8 방수·직수형·살균·더블케어 항균시트·필터 없는 구조를 확인했다. 노비타 대체 모델 선정 후 변경 예정.",
+    "sourceSpec": "노비타 클린비데 BD-C310A0 · 본체 측면 조작부",
+    "status": "세정 전용",
+    "note": "자동 노즐 세척 지원 · 건조 및 살균 기능 없음",
     "links": [
       {
-        "label": "롯데하이마트 ISA-8500",
-        "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0061659119",
+        "label": "노비타 BD-C310A0",
+        "url": "https://novita.co.kr/product/20000000028",
+        "kind": "official"
+      },
+      {
+        "label": "다나와 · 설치비 별도",
+        "url": "https://prod.danawa.com/info/?pcode=13378661",
         "kind": "seller"
       }
     ],
     "photo": {
-      "filename": "inus-isa8500.jpg",
-      "sourceUrl": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0061659119",
-      "caption": "이누스 살균 방수 비데 ISA-8500 · 롯데하이마트 판매 페이지 사진."
+      "filename": "novita-bd-c310a0.jpg",
+      "sourceUrl": "https://novita.co.kr/product/20000000028",
+      "imageUrl": "https://novita.co.kr/public/2022/06/24/17/44/13/a57220fd-dacb-4880-816a-1a9a4ea30395.jpg",
+      "caption": "노비타 클린비데 BD-C310A0와 본체 측면 조작부"
     }
   },
   "hall-tub": {
@@ -275,20 +281,26 @@
     }
   },
   "main-bidet": {
-    "sourceSpec": "이누스 살균 방수 비데 ISA-8500 (IPX8 직수형)",
-    "status": "ISA-8500 판매 페이지 확인",
-    "note": "롯데하이마트 판매 페이지에서 IPX8 방수·직수형·살균·더블케어 항균시트·필터 없는 구조를 확인했다. 노비타 대체 모델 선정 후 변경 예정.",
+    "sourceSpec": "노비타 클린비데 BD-C310A0 · 본체 측면 조작부",
+    "status": "세정 전용",
+    "note": "자동 노즐 세척 지원 · 건조 및 살균 기능 없음",
     "links": [
       {
-        "label": "롯데하이마트 ISA-8500",
-        "url": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0061659119",
+        "label": "노비타 BD-C310A0",
+        "url": "https://novita.co.kr/product/20000000028",
+        "kind": "official"
+      },
+      {
+        "label": "다나와 · 설치비 별도",
+        "url": "https://prod.danawa.com/info/?pcode=13378661",
         "kind": "seller"
       }
     ],
     "photo": {
-      "filename": "inus-isa8500.jpg",
-      "sourceUrl": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0061659119",
-      "caption": "이누스 살균 방수 비데 ISA-8500 · 롯데하이마트 판매 페이지 사진."
+      "filename": "novita-bd-c310a0.jpg",
+      "sourceUrl": "https://novita.co.kr/product/20000000028",
+      "imageUrl": "https://novita.co.kr/public/2022/06/24/17/44/13/a57220fd-dacb-4880-816a-1a9a4ea30395.jpg",
+      "caption": "노비타 클린비데 BD-C310A0와 본체 측면 조작부"
     }
   },
   "main-partition": {
@@ -474,10 +486,20 @@
     }
   },
   "rooms-lighting": {
-    "sourceSpec": "루씨에어 레이더3 올화이트 52인치 + 우물천장 T5 간접등 + 3인치 COB 매립등",
-    "status": "실링팬 일치",
-    "note": "판매 링크는 레이더3 실링팬만 해당. 42인치 미니나 화이트오크와 구분. T5 간접등과 COB 매립등은 별도.",
+    "sourceSpec": "2단 우물천장 · T5 간접등 + 3인치 COB 매립등 · 레이더3 52인치",
+    "status": "시공 협의안",
+    "note": "간접등과 매립등은 별도 스위치로 제어합니다. 창가 에어컨 점검 공간과 실링팬 날개 위치를 확인한 뒤 매립등 위치를 정합니다.",
     "links": [
+      {
+        "label": "부산 명지 · T5와 3인치 매립등",
+        "url": "https://contents.ohou.se/projects/200220",
+        "kind": "reference"
+      },
+      {
+        "label": "이천 · 라운드 우물천장과 아트월 조명",
+        "url": "https://dr-interior.kr/review/36020384-0145-44b3-b0e0-8d34f1f83f63",
+        "kind": "reference"
+      },
       {
         "label": "루씨에어 52인치 사용설명서",
         "url": "https://lucciair.kr/default/customer/manual_board.php?com_board_basic=read_form&com_board_id=2&com_board_idx=17&com_board_page=&com_board_search_code=&com_board_search_value1=&com_board_search_value2=",

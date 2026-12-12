@@ -137,7 +137,7 @@ export default function App() {
     <Layout
       header={
         <LayoutHeader padding={0} hasDivider>
-          <section className="masthead shell">
+          <section className="masthead shell" data-view={view}>
             <p className="wordmark">반도8차</p>
             <ToggleButtonGroup label="화면 선택" value={view} onChange={value => {
               if (value === 'materials' || value === 'plan') showView(value);
@@ -150,12 +150,8 @@ export default function App() {
       }
       content={
         <LayoutContent key={view} padding={0}>
-          <section className="shell page" data-view={view}>
+          <section className="shell page" data-view={view} aria-label={viewTitles[view]}>
             <VStack gap={6}>
-              <header className="intro">
-                <p className="material-status">반도8차 인테리어</p>
-                <h1>{viewTitles[view]}</h1>
-              </header>
               {view === 'plan' ? (
                 <Suspense fallback={<p role="status">도면 불러오는 중…</p>}>
                   <FloorPlan space={space} onSpace={setSpace} onMaterials={name => {
@@ -164,6 +160,9 @@ export default function App() {
                   }} />
                 </Suspense>
               ) : <>
+              <header className="intro">
+                <h1>{viewTitles[view]}</h1>
+              </header>
               <VStack gap={4}>
                 <ToggleButtonGroup label="공간 필터" value={room} onChange={value => { if (value) setRoom(value); }}>
                   <HStack gap={1} wrap="wrap" vAlign="center">

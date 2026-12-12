@@ -22,7 +22,10 @@ test('견적과 미팅 후 결정할 품목을 제외하고 현재 자재만 표
   assert.equal(floor.name, '바닥재');
   assert.ok(!floor.spec.includes('걸레받이'));
   for (const id of ['hall-bidet', 'main-bidet']) {
-    assert.match(snapshot.items.find(item => item.id === id).spec, /이누스.*ISA-8500/);
+    const bidet = snapshot.items.find(item => item.id === id);
+    assert.match(bidet.spec, /노비타.*BD-C310A0.*측면/);
+    assert.match(bidet.url, /BD-C310A0/);
+    assert.equal(extras[id].photo.filename, 'novita-bd-c310a0.jpg');
   }
 });
 
