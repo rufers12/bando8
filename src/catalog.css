@@ -211,6 +211,9 @@ h4 { margin-block-end: .5rem; font-size: 1rem; font-weight: 600; }
 @container (max-width: 30rem) {
   .plan-shape strong { padding: .125rem .1875rem; font-size: .71875rem; letter-spacing: -.04em; }
 }
+@container (max-width: 32rem) {
+  .plan-shape strong[data-short="안방욕실"] { translate: 1rem .25rem; }
+}
 @container (max-width: 22rem) {
   .plan-shape strong { font-size: 0; }
   .plan-shape strong::before { content: attr(data-short); font-size: .6875rem; }
