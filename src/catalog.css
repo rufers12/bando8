@@ -121,21 +121,34 @@ h4 { margin-block-end: .5rem; font-size: 1rem; font-weight: 600; }
 }
 
 .shell[data-view="plan"] {
-  width: min(100%, 112rem);
-  padding-inline: clamp(.5rem, 1.8vw, 2rem);
+  width: min(100%, 148rem);
+  padding-inline: clamp(.5rem, 1.25vw, 2rem);
 }
 .masthead[data-view="plan"] { min-height: 3.5rem; padding-block: .5rem; }
-.page[data-view="plan"] { padding-block: 1rem; }
+.page[data-view="plan"] { padding-block: .625rem 1rem; }
 .tour {
   display: grid;
-  grid-template-columns: 1fr 1.1845fr;
-  gap: clamp(.875rem, 1.5vw, 1.5rem);
+  width: min(100%, 104.5rem, 170dvh);
+  margin-inline: auto;
+  gap: .75rem;
 }
-.tour > section { min-width: 0; }
-.tour h1 { font-size: 1.25rem; font-weight: 600; line-height: 2rem; letter-spacing: -.04em; }
-.tour img, .tour-strip img, .model { display: block; width: 100%; height: auto; }
-.tour img, .tour-strip img { border-radius: var(--radius-2, .25rem); }
-.tour-photo, .plan-shape button, .tour-strip button {
+.tour-map {
+  display: grid;
+  grid-template-columns: 1fr minmax(22.5rem, min(42vw, 52dvh, 36rem)) 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.map-actions, .photo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.tour h1 { font-size: 1.375rem; font-weight: 600; line-height: 2rem; letter-spacing: -.04em; }
+.tour-photo img, .plan-canvas img, .model { display: block; width: 100%; height: auto; }
+.tour-photo img { border-radius: var(--radius-2, .25rem); }
+.tour-photo, .plan-shape button {
   padding: 0;
   border: 0;
   color: inherit;
@@ -143,16 +156,26 @@ h4 { margin-block-end: .5rem; font-size: 1rem; font-weight: 600; }
   background: transparent;
   cursor: pointer;
 }
-.tour-photo { cursor: zoom-in; }
-.tour-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: .75rem; }
-.tour-strip strong { display: block; margin-top: .5rem; font-size: .8125rem; font-weight: 500; }
-.tour-strip button[aria-pressed=true] strong { color: var(--color-plan-ink); font-weight: 700; }
-.tour-strip button:is(:hover, [aria-pressed=true]) img,
-.tour button:focus-visible, .tour-strip button:focus-visible {
+.tour-photo { cursor: zoom-in; width: 100%; position: relative; }
+.tour-photo::after {
+  content: '⛶';
+  display: grid;
+  place-content: center;
+  position: absolute;
+  inset: .75rem .75rem auto auto;
+  border-radius: var(--radius-2, .25rem);
+  background: color-mix(in srgb, var(--color-background-surface) 90%, transparent);
+  font-size: 1.25rem;
+  width: 2rem;
+  height: 2rem;
+}
+.tour button:focus-visible, .plan-shape button:focus-visible {
   outline: .125rem solid var(--color-plan-ink);
   outline-offset: .125rem;
 }
-.plan-canvas { position: relative; margin: .75rem auto 0; container-type: inline-size; }
+.plan-canvas { position: relative; margin: 0; min-width: 0; container-type: inline-size; }
+.expanded-plan { overflow: auto; }
+.expanded-plan .plan-canvas { margin: 0; min-width: 42rem; }
 .plan-canvas.is-model {
   border-radius: var(--radius-3, .5rem);
   background: color-mix(in srgb, var(--color-plan-ink) 5%, var(--color-background-surface));
@@ -181,32 +204,65 @@ h4 { margin-block-end: .5rem; font-size: 1rem; font-weight: 600; }
   line-height: 1.25;
   white-space: nowrap;
 }
-.plan-shape button:is(:hover, [aria-pressed=true]) strong {
+.plan-shape button:is(:hover, [aria-current=true]) strong {
   background: var(--color-plan-ink);
   color: var(--color-background-surface);
 }
 .plan-canvas:not(.is-model) button {
-  border: .0625rem solid var(--color-plan-ink);
-  background: color-mix(in srgb, var(--color-plan-ink) 12%, transparent);
+  border-radius: var(--radius-2, .25rem);
+  background: color-mix(in srgb, var(--color-plan-ink) 8%, transparent);
 }
-.is-side .plan-shape strong { font-size: 0; border-radius: 50%; }
-.is-side .plan-shape strong::before { content: attr(data-number); font-size: .75rem; }
+.plan-canvas:not(.is-model) button:is(:hover, [aria-current=true]) {
+  background: color-mix(in srgb, var(--color-plan-ink) 24%, transparent);
+}
 @container (max-width: 30rem) {
-  .plan-shape strong { font-size: 0; border-radius: 50%; }
-  .plan-shape strong::before { content: attr(data-number); font-size: .75rem; }
+  .plan-shape strong { padding: .125rem .1875rem; font-size: .71875rem; letter-spacing: -.04em; }
 }
-@container (max-width: 19rem) {
-  .plan-shape strong, .is-side .plan-shape strong { min-width: 1.375rem; min-height: 1.375rem; padding: 0; }
+@container (max-width: 22rem) {
+  .plan-shape strong { font-size: 0; }
+  .plan-shape strong::before { content: attr(data-short); font-size: .6875rem; }
 }
-.tour-strip strong::before {
-  content: attr(data-number) ' ';
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
+.is-side .plan-shape strong { font-size: 0; padding: 0 .125rem; min-height: 1.25rem; }
+.is-side .plan-shape strong::before { content: attr(data-short); font-size: .6875rem; }
+.is-side[data-turn="1"] { --label-shift: .625rem; }
+.is-side[data-turn="3"] { --label-shift: -.625rem; }
+.is-side [data-space="안방 드레스룸"] { translate: var(--label-shift) 0; }
+.is-side [data-space="안방 욕실"] { translate: calc(-1 * var(--label-shift)) 0; }
+@container (max-width: 26rem) {
+  .is-side .plan-shape strong::before { font-size: .625rem; }
 }
-@media (max-width: 62em) {
-  .tour-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 52em), (max-height: 30em) {
+  .tour { width: 100%; gap: .5rem; }
+  .tour-map {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    width: min(100%, 32rem);
+    margin-inline: auto;
+  }
+  .tour-map .plan-canvas { width: 100%; }
+  .map-actions, .photo-controls {
+    width: 100%;
+    flex-direction: row;
+    gap: .25rem;
+    justify-content: space-between;
+  }
+  .tour h1 { font-size: 1.0625rem; }
 }
-@media (max-width: 52em) {
-  .tour { grid-template-columns: minmax(0, 1fr); }
-  .tour-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 23em) {
+  .photo-controls p { display: none; }
+}
+.tour.is-compact { width: min(100%, 104.5rem, max(20rem, (100dvh - 8rem) * 1.7768)); }
+.is-compact .tour-map, .is-compact .photo-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  max-width: none;
+}
+.is-compact .photo-controls { flex: 1; }
+@media (max-width: 32em) {
+  .tour.is-compact { width: 100%; }
+  .is-compact .tour-map { flex-wrap: wrap; }
+  .is-compact .photo-controls { flex-basis: 100%; }
 }
